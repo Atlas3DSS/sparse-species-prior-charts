@@ -21,7 +21,7 @@ Building strictly on the prior art above, we propose **three working, falsifiabl
 
 ## 3. Call to Action for Zoologists, Entomologists, Ecologists, & Anthropologists: Preserve All Living Local Context Like a Seed Bank
 
-Communication is not uniquely human—**Clifford Geertz** knew how tightly interwoven human and non-human local charts are (his canonical essay *"Deep Play"*, 1972/1973, read an entire Balinese social world through men and their fighting birds, and modern multispecies ethnography—**Kirksey & Helmreich 2010**; **Eduardo Kohn 2013**, *How Forests Think*—extended thick local description explicitly across living taxa).
+Communication is not uniquely human. Even **Clifford Geertz**—whose canonical essay *"Deep Play"* (1972/1973) framed the Balinese fighting cock strictly as a human **exosomatic mirror** for constructed status hierarchy rather than as an autonomous avian communicator (a classic human-centered foveal blind spot)—nonetheless documented the birds' physical posture, handling, and interspecies tension in rich thick description. Later multispecies ethnography (**Kirksey & Helmreich 2010**; **Eduardo Kohn 2013**, *How Forests Think*) and biosemiotics explicitly closed that blind spot by extending thick local context to non-human living communities themselves.
 
 **Communication may not be a universal manifold, but it is a general planetary medium across all life.** And by Shannon's Data Processing Inequality ($I(S; Z) \le I(S; Y) = 0$), once living transmission ends and a species' or community's local chart $S \subseteq \ker(\Pi)$ disappears without context-paired records, **no future AI—no matter how large—can ever interpolate it back from a dense universal model**.
 
