@@ -1,0 +1,102 @@
+{
+  "zenodo_record": "https://doi.org/10.5281/zenodo.14636641",
+  "title": "Machine Learning Algorithms Can Predict Emotional Valence Across Ungulate Vocalizations",
+  "creators": [
+    "Lef\u00e8vre, Romain Adrien",
+    "Sypherd, Ciara Cleo-Rose",
+    "Mandel-Briefer, \u00c9lodie Floriane"
+  ],
+  "original_species_studies": [
+    "Padilla de la Torre, Hillmann & Briefer (2015) \u2014 Cow",
+    "Briefer, Tettamanti & McElligott (2015) \u2014 Goat",
+    "Briefer, Maigrot, Mandel, Freymond, Bachmann & Hillmann (2015) \u2014 Horse",
+    "Briefer, Vizier, Gygax & Hillmann (2019) \u2014 Pig",
+    "Maigrot, Hillmann, Anne & Briefer (2017) \u2014 Przewalski's horse",
+    "Lef\u00e8vre, Filippi, Leboffe & Briefer \u2014 Sheep",
+    "Maigrot, Hillmann & Briefer (2018) \u2014 Wild boar"
+  ],
+  "license": "CC-BY-4.0",
+  "upstream_zip_sha256": {
+    "SoundsDatabase.zip": "2af4f5458f5ab9a14817d55fc037e3ae7df01224b8c329bf42a4ba647065eee2",
+    "Data_S1.zip": "ec2883fb18dc354b7700e2a87813e4befa5d8b79c918ecc659026643609ec38d"
+  },
+  "extracted_feature_csv": "data/ungulate_3181_features.csv",
+  "extracted_feature_csv_rows": 3181,
+  "upstream_typo_normalized": {
+    "WidlBoar": "WildBoar"
+  },
+  "demo_wavs_cc_by_4": [
+    {
+      "demo_wav": "docs/audio/01_cow_separation_momma_call.wav",
+      "source_wav_in_zenodo_14636641": "SoundsDatabase/1140-Cow-FullSeparation-Negative-1094.wav",
+      "species": "Cow",
+      "context": "FullSeparation",
+      "valence": "Negative",
+      "dur_s": 1.559773,
+      "centroid_hz": 543.1
+    },
+    {
+      "demo_wav": "docs/audio/02_cow_reunion_affiliative.wav",
+      "source_wav_in_zenodo_14636641": "SoundsDatabase/1140-Cow-PhysicalReunion-Positive-1015.wav",
+      "species": "Cow",
+      "context": "PhysicalReunion",
+      "valence": "Positive",
+      "dur_s": 0.792789,
+      "centroid_hz": 607.6
+    },
+    {
+      "demo_wav": "docs/audio/03_pig_isolation_low_tonal.wav",
+      "source_wav_in_zenodo_14636641": "SoundsDatabase/15-Pig-ShortIsolation-Negative-764.wav",
+      "species": "Pig",
+      "context": "ShortIsolation",
+      "valence": "Negative",
+      "dur_s": 0.620431,
+      "centroid_hz": 317.2
+    },
+    {
+      "demo_wav": "docs/audio/04_pig_pair_food_positive.wav",
+      "source_wav_in_zenodo_14636641": "SoundsDatabase/23-Pig-FoodAndToys-Positive-754.wav",
+      "species": "Pig",
+      "context": "FoodAndToys",
+      "valence": "Positive",
+      "dur_s": 0.613175,
+      "centroid_hz": 336.1
+    },
+    {
+      "demo_wav": "docs/audio/05_wildboar_agonistic_get_away.wav",
+      "source_wav_in_zenodo_14636641": "SoundsDatabase/99020-WildBoar-AgonisticInteractions-Negative-1247.wav",
+      "species": "WildBoar",
+      "context": "AgonisticInteractions",
+      "valence": "Negative",
+      "dur_s": 0.94941,
+      "centroid_hz": 210.5
+    },
+    {
+      "demo_wav": "docs/audio/06_wildboar_affiliative_come_here.wav",
+      "source_wav_in_zenodo_14636641": "SoundsDatabase/99036-WildBoar-AffiliativeInteractions-Positive-381.wav",
+      "species": "WildBoar",
+      "context": "AffiliativeInteractions",
+      "valence": "Positive",
+      "dur_s": 1.213084,
+      "centroid_hz": 180.9
+    },
+    {
+      "demo_wav": "docs/audio/07_przewalski_agonistic_threat.wav",
+      "source_wav_in_zenodo_14636641": "SoundsDatabase/99008-PrzewalskiHorse-AgonisticInteractions-Negative-2274.wav",
+      "species": "PrzewalskiHorse",
+      "context": "AgonisticInteractions",
+      "valence": "Negative",
+      "dur_s": 1.481542,
+      "centroid_hz": 1201.4
+    },
+    {
+      "demo_wav": "docs/audio/08_sheep_isolation_distress.wav",
+      "source_wav_in_zenodo_14636641": "SoundsDatabase/1140-Sheep-ShortIsolation-Negative-2284.wav",
+      "species": "Sheep",
+      "context": "ShortIsolation",
+      "valence": "Negative",
+      "dur_s": 1.488833,
+      "centroid_hz": 763.8
+    }
+  ]
+}

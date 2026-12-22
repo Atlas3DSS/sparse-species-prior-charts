@@ -1,0 +1,361 @@
+{
+  "schema_version": "sparse_species_prior_charts/v1",
+  "certifies_zero_unknowns": false,
+  "dataset_doi": "10.5281/zenodo.14636641",
+  "MVP_T1_cross_species_generalization": {
+    "macro": {
+      "n_calls": 3181,
+      "n_species": 7,
+      "mean_prior_1d_duration_auroc": 0.6566,
+      "mean_universal_10d_loso_auroc": 0.5865,
+      "mean_local_chart_animal_cv_auroc": 0.6984,
+      "local_beats_universal_species_count": 7,
+      "prior_1d_beats_universal_species_count": 6,
+      "exact_sign_test_p_7_of_7": 0.0156
+    },
+    "per_species": {
+      "Cow": {
+        "n_calls": 1254,
+        "n_negative": 1179,
+        "n_positive": 75,
+        "n_animals": 32,
+        "prior_1d_duration_auroc": 0.558,
+        "universal_10d_loso_auroc": 0.5043,
+        "local_chart_animal_cv_auroc": 0.6684,
+        "local_minus_universal_pp": 16.41,
+        "prior_1d_minus_universal_pp": 5.37
+      },
+      "Goat": {
+        "n_calls": 361,
+        "n_negative": 268,
+        "n_positive": 93,
+        "n_animals": 19,
+        "prior_1d_duration_auroc": 0.5402,
+        "universal_10d_loso_auroc": 0.4821,
+        "local_chart_animal_cv_auroc": 0.5385,
+        "local_minus_universal_pp": 5.63,
+        "prior_1d_minus_universal_pp": 5.8
+      },
+      "Horse": {
+        "n_calls": 277,
+        "n_negative": 200,
+        "n_positive": 77,
+        "n_animals": 18,
+        "prior_1d_duration_auroc": 0.5647,
+        "universal_10d_loso_auroc": 0.6182,
+        "local_chart_animal_cv_auroc": 0.629,
+        "local_minus_universal_pp": 1.08,
+        "prior_1d_minus_universal_pp": -5.35
+      },
+      "Pig": {
+        "n_calls": 564,
+        "n_negative": 316,
+        "n_positive": 248,
+        "n_animals": 30,
+        "prior_1d_duration_auroc": 0.8639,
+        "universal_10d_loso_auroc": 0.8085,
+        "local_chart_animal_cv_auroc": 0.8733,
+        "local_minus_universal_pp": 6.48,
+        "prior_1d_minus_universal_pp": 5.54
+      },
+      "PrzewalskiHorse": {
+        "n_calls": 67,
+        "n_negative": 45,
+        "n_positive": 22,
+        "n_animals": 16,
+        "prior_1d_duration_auroc": 0.7263,
+        "universal_10d_loso_auroc": 0.604,
+        "local_chart_animal_cv_auroc": 0.698,
+        "local_minus_universal_pp": 9.39,
+        "prior_1d_minus_universal_pp": 12.22
+      },
+      "Sheep": {
+        "n_calls": 396,
+        "n_negative": 342,
+        "n_positive": 54,
+        "n_animals": 34,
+        "prior_1d_duration_auroc": 0.5962,
+        "universal_10d_loso_auroc": 0.4406,
+        "local_chart_animal_cv_auroc": 0.6532,
+        "local_minus_universal_pp": 21.26,
+        "prior_1d_minus_universal_pp": 15.56
+      },
+      "WildBoar": {
+        "n_calls": 262,
+        "n_negative": 158,
+        "n_positive": 104,
+        "n_animals": 19,
+        "prior_1d_duration_auroc": 0.7469,
+        "universal_10d_loso_auroc": 0.6479,
+        "local_chart_animal_cv_auroc": 0.8282,
+        "local_minus_universal_pp": 18.03,
+        "prior_1d_minus_universal_pp": 9.9
+      }
+    }
+  },
+  "MVP_T2_morton_sign_consistency": {
+    "log_dur": {
+      "pos_species": 7,
+      "neg_species": 0,
+      "majority_agreement": 7,
+      "by_species": {
+        "Cow": 0.156,
+        "Goat": 0.12,
+        "Horse": 0.266,
+        "Pig": 1.563,
+        "PrzewalskiHorse": 0.888,
+        "Sheep": 0.366,
+        "WildBoar": 0.909
+      }
+    },
+    "log_centroid": {
+      "pos_species": 5,
+      "neg_species": 2,
+      "majority_agreement": 5,
+      "by_species": {
+        "Cow": 0.313,
+        "Goat": 0.154,
+        "Horse": 0.72,
+        "Pig": -0.724,
+        "PrzewalskiHorse": 0.422,
+        "Sheep": -0.259,
+        "WildBoar": 1.063
+      }
+    },
+    "bw_oct": {
+      "pos_species": 2,
+      "neg_species": 5,
+      "majority_agreement": 5,
+      "by_species": {
+        "Cow": -0.008,
+        "Goat": 0.136,
+        "Horse": -0.302,
+        "Pig": -0.906,
+        "PrzewalskiHorse": -0.464,
+        "Sheep": 0.101,
+        "WildBoar": -0.054
+      }
+    },
+    "flatness": {
+      "pos_species": 5,
+      "neg_species": 2,
+      "majority_agreement": 5,
+      "by_species": {
+        "Cow": -0.214,
+        "Goat": 0.14,
+        "Horse": 0.332,
+        "Pig": -1.005,
+        "PrzewalskiHorse": 0.222,
+        "Sheep": 0.026,
+        "WildBoar": 0.487
+      }
+    },
+    "hi_lo_db": {
+      "pos_species": 5,
+      "neg_species": 2,
+      "majority_agreement": 5,
+      "by_species": {
+        "Cow": 0.442,
+        "Goat": 0.283,
+        "Horse": 0.559,
+        "Pig": -0.875,
+        "PrzewalskiHorse": 0.464,
+        "Sheep": -0.394,
+        "WildBoar": 0.796
+      }
+    },
+    "log_f0": {
+      "pos_species": 2,
+      "neg_species": 5,
+      "majority_agreement": 5,
+      "by_species": {
+        "Cow": 0.082,
+        "Goat": 0.443,
+        "Horse": -0.041,
+        "Pig": -0.428,
+        "PrzewalskiHorse": -0.088,
+        "Sheep": -0.038,
+        "WildBoar": -0.136
+      }
+    },
+    "hnr_db": {
+      "pos_species": 3,
+      "neg_species": 4,
+      "majority_agreement": 4,
+      "by_species": {
+        "Cow": 0.491,
+        "Goat": 0.157,
+        "Horse": -0.024,
+        "Pig": 0.577,
+        "PrzewalskiHorse": -1.069,
+        "Sheep": -0.077,
+        "WildBoar": -0.608
+      }
+    },
+    "roughness": {
+      "pos_species": 2,
+      "neg_species": 5,
+      "majority_agreement": 5,
+      "by_species": {
+        "Cow": -0.033,
+        "Goat": -0.021,
+        "Horse": 0.373,
+        "Pig": -0.206,
+        "PrzewalskiHorse": -0.326,
+        "Sheep": 0.03,
+        "WildBoar": -0.479
+      }
+    },
+    "centroid_glide_oct": {
+      "pos_species": 4,
+      "neg_species": 3,
+      "majority_agreement": 4,
+      "by_species": {
+        "Cow": -0.049,
+        "Goat": 0.096,
+        "Horse": -0.006,
+        "Pig": 0.794,
+        "PrzewalskiHorse": 0.389,
+        "Sheep": -0.32,
+        "WildBoar": 0.525
+      }
+    },
+    "energy_polarity": {
+      "pos_species": 5,
+      "neg_species": 2,
+      "majority_agreement": 5,
+      "by_species": {
+        "Cow": 0.064,
+        "Goat": 0.257,
+        "Horse": 0.141,
+        "Pig": -0.032,
+        "PrzewalskiHorse": 0.152,
+        "Sheep": -0.438,
+        "WildBoar": 0.353
+      }
+    }
+  },
+  "MVP_T3_within_species_operators": {
+    "WildBoar": {
+      "AffiliativeInteractions": {
+        "n_calls": 32,
+        "mean_dur_s": 0.562,
+        "geom_centroid_hz": 296.2,
+        "mean_flatness": 0.0058,
+        "mean_hnr_db": 1.62
+      },
+      "AgonisticInteractions": {
+        "n_calls": 158,
+        "mean_dur_s": 0.859,
+        "geom_centroid_hz": 448.1,
+        "mean_flatness": 0.0189,
+        "mean_hnr_db": 1.46
+      },
+      "FoodAnticipation": {
+        "n_calls": 72,
+        "mean_dur_s": 0.424,
+        "geom_centroid_hz": 221.8,
+        "mean_flatness": 0.0062,
+        "mean_hnr_db": 4.77
+      }
+    },
+    "PrzewalskiHorse": {
+      "AffiliativeInteractions": {
+        "n_calls": 3,
+        "mean_dur_s": 1.362,
+        "geom_centroid_hz": 584.9,
+        "mean_flatness": 0.0193,
+        "mean_hnr_db": 5.15
+      },
+      "AgonisticInteractions": {
+        "n_calls": 15,
+        "mean_dur_s": 1.311,
+        "geom_centroid_hz": 1586.5,
+        "mean_flatness": 0.0116,
+        "mean_hnr_db": 3.15
+      },
+      "FoodAnticipation": {
+        "n_calls": 19,
+        "mean_dur_s": 0.899,
+        "geom_centroid_hz": 1362.7,
+        "mean_flatness": 0.0171,
+        "mean_hnr_db": 7.97
+      },
+      "GroupSeparation": {
+        "n_calls": 30,
+        "mean_dur_s": 1.311,
+        "geom_centroid_hz": 1458.1,
+        "mean_flatness": 0.0263,
+        "mean_hnr_db": 2.88
+      }
+    }
+  },
+  "MVP_T4_purr_growl_cry_diphthong": {
+    "signals": {
+      "cat_solicitation_purr_mccomb2009": {
+        "low_rumble_18_120hz_frac": 0.771,
+        "cry_band_300_900hz_log10_tonality": 5.825,
+        "naive_1d_morton_pred": "NAIVE_1D_THREAT_GROWL",
+        "local_2d_diphthong_pred": "DIPHTHONG_SOLICITATION_PURR_CARE"
+      },
+      "dog_threat_growl_farago2010": {
+        "low_rumble_18_120hz_frac": 0.3702,
+        "cry_band_300_900hz_log10_tonality": 1.161,
+        "naive_1d_morton_pred": "NAIVE_1D_THREAT_GROWL",
+        "local_2d_diphthong_pred": "HARSH_LOW_THREAT_GROWL"
+      },
+      "mammal_infant_cry_lingle2014": {
+        "low_rumble_18_120hz_frac": 0.0,
+        "cry_band_300_900hz_log10_tonality": 6.587,
+        "naive_1d_morton_pred": "NAIVE_1D_CARE_CRY",
+        "local_2d_diphthong_pred": "PURE_TONAL_INFANT_CRY_MOMMA"
+      }
+    },
+    "naive_1d_cat_misclassified_as_dog_growl": true,
+    "local_2d_all_three_separated": true,
+    "toggle_off_matches_naive_1d_exact": true,
+    "toggle_off_diff": 0.0
+  },
+  "MVP_T5_three_layer_evolutionary_atlas": {
+    "layer_0_microbial_fungal_3_5_Gya": {
+      "scope_note": "Zero brains or intentional words; convergent 4-operator survival-physics chemical game theory with mutually incompatible species-local molecular keys.",
+      "operators_present": {
+        "RECRUIT_COME_HERE": "Bacterial/archaeal quorum-sensing AHLs (Nealson 1970; Fuqua et al. 1994; Zhang et al. 2012 ISME J.); Dictyostelium cAMP pulses (Bonner 1947; Konijn 1967)",
+        "MATE_FUSE": "Fungal alpha/a-factor peptide pheromones (Levi 1956; Duntze et al. 1970 Science); Haloferax archaeal fusion bridges",
+        "REPEL_GET_AWAY": "Fungal barrage zones, allelopathy & antibiotics (Fleming 1929; Esser & Blaich 1973)",
+        "ALARM_STOP_STRESS": "Bacterial necro-signaling AcrA (Bhattacharyya et al. 2020 Nat. Commun.); mycorrhizal herbivory volatiles (Babikova et al. 2013 Ecol. Lett.)",
+        "CARE_MOMMA": "ABSENT (Honest S=0 break: unicellular microbes lack altricial parental care!)"
+      }
+    },
+    "layer_1_vertebrate_social_insect_250_Mya": {
+      "scope_note": "Adds 5th operator (Care/Distress 'Momma!') + acoustic Motivation-Structural physics; arousal/duration generalizes across species while valence & spectral charts flip locally.",
+      "root_ancestors": [
+        "Darwin (1872)",
+        "Tinbergen (1952)",
+        "Zahavi (1975)",
+        "Morton (1977)",
+        "Ohala (1984)"
+      ],
+      "modern_phds": [
+        "McComb et al. (2009)",
+        "Farago, Pongracz & Miklosi (2010)",
+        "Lingle & Riede (2012, 2014)",
+        "Filippi et al. (2017)",
+        "Briefer, Lefevre, Sypherd, Maigrot & Padilla de la Torre (2015-2025)"
+      ]
+    },
+    "layer_2_exosomatic_extended_phenotype_and_culture": {
+      "scope_note": "Doing things with external objects to hit a receiver's local perceptual fovea; humans did NOT invent it, they scaled the local-chart rewrite speed.",
+      "non_human_exosomatic": [
+        "Ant/termite stigmergic trails & mounds (Grasse 1959)",
+        "Extended phenotype artifact signaling (Dawkins 1982)",
+        "Weaverbird tensile display nests (Collias & Collias 1984)",
+        "Great Bowerbird forced-perspective pebble avenues (Borgia 1985; Hansell 2000; Endler et al. 2010 Curr. Biol.)",
+        "Pufferfish 2m hydrodynamic seabed sand mandalas (Kawase, Okata & Ito 2013 Sci. Rep.)",
+        "Chimpanzee tree-buttress drumming (Arcadi, Robert & Boesch 1998)",
+        "Sperm whale clan coda dialects (EC1/EC2, Whitehead & Rendell)"
+      ],
+      "human_local_subculture_rewrites": "Exposed shoulder, cologne, popped collar, loud straight-pipe car exhaust, fashion & art: same general Zahavi salience/affiliation operator, flipping polarity ('come here' <-> 'get away') across neighboring subcultures."
+    }
+  }
+}

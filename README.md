@@ -1,0 +1,62 @@
+# Sparse Evolutionary Priors vs Local Charts: Cross-Species Vocalizations & Exosomatic Signaling
+
+**Live Interactive Inline Audio Showcase & Proof (GitHub Pages):**  
+**[https://atlas3dss.github.io/sparse-species-prior-charts/](https://atlas3dss.github.io/sparse-species-prior-charts/)**
+
+![Six-panel S=0 proof of sparse evolutionary priors vs species-local charts on 3,181 real mammal vocalizations](docs/sparse_species_prior_proof.png)
+
+## Thesis: Generality (Sparse Survival Prior) Is Not Universality (Monolithic Translator)
+
+Social organisms across kingdoms converge on a compact set of functional survival signals—**Recruit/Aggregate (`"come here"`)**, **Mate/Fuse (`"nice shoes"`)**, **Repel/Exclude (`"no, get away"`)**, **Alarm/Boundary (`"stop that"`)**, and (after parental care evolves) **Care/Distress Solicitation (`"momma"`)**. That functional basis is **general**, **NOT universal**: every species (and human subculture) maps those shared operators onto **mutually incompatible local sensory, chemical, acoustic, or exosomatic charts**.
+
+We test this hypothesis under strict `S=0` falsification across **all `3,181` real recorded mammal vocalizations from `7` ungulate species** (**Zenodo `10.5281/zenodo.14636641`**, *Lefèvre, Sypherd & Mandel-Briefer*, `CC-BY-4.0`: Cow `1,254`, Pig `564`, Sheep `396`, Goat `361`, Horse `277`, Wild Boar `262`, Przewalski's Horse `67`), plus the physical *McComb (2009) / Faragó (2010) / Lingle (2014)* acoustic diphthong counterexample and the 3-layer evolutionary & exosomatic atlas.
+
+## S=0 Empirical Verification Summary (`MVP-T1..MVP-T5`)
+
+### `MVP-T1`: Zero-Training `1D` Sparse Duration Prior vs `10D` Naive Universal LOSO vs Species-Local Chart CV (`3,181` Real Calls, Animal-ID Grouped)
+| Species | `n` Calls | Zero-Train `1D` Sparse Prior (`duration`) | Naive `10D` Universal LOSO (other 6 spp.) | Species-Local Chart CV (Animal-ID Grouped) | Local vs Universal |
+|---|---:|---:|---:|---:|---:|
+| **Cow** | `1,254` | `0.5580` | `0.5043` | **`0.6684`** | **`+16.41 pp`** |
+| **Goat** | `361` | **`0.5402`** | `0.4821` | `0.5385` | **`+5.63 pp`** |
+| **Horse** | `277` | `0.5647` | `0.6182` | **`0.6290`** | **`+1.08 pp`** |
+| **Pig** | `564` | `0.8639` | `0.8085` | **`0.8733`** | **`+6.48 pp`** |
+| **Przewalski's Horse** | `67` | **`0.7263`** | `0.6040` | `0.6980` | **`+9.39 pp`** |
+| **Sheep** | `396` | `0.5962` | `0.4406` | **`0.6532`** | **`+21.26 pp`** |
+| **Wild Boar** | `262` | `0.7469` | `0.6479` | **`0.8282`** | **`+18.03 pp`** |
+| **7-Species Macro Mean** | **`3,181`** | **`0.6566`** *(beats Universal on `6/7`!)* | **`0.5865`** | **`0.6984`** *(beats Universal on `7/7`, `p = 0.0156`)* | **`+11.18 pp`** |
+
+- **Why the zero-training `1D` prior (`0.6566`) beats the trained `10D` "Universal Translator" (`0.5865`) on `6/7` unseen species (`+7.0 pp`):** `duration` is **`7/7` sign-consistent** across all species (distress/negative calls are longer, `p = 0.0156`), whereas the `10D` universal classifier exports species-local spectral weights whose signs **literally flip** across species—crashing Sheep (`0.441`) and Goat (`0.482`) below coin flip and Cow to exact chance (`0.504`).
+- **Why Local-Chart Calibration wins (`7/7` over Universal, `0.6984`):** Fitting the local spectral chart within each species (strictly grouped by `Animal ID` so no individual animal leaks across folds) unlocks up to **`+21.26 pp`** (Sheep), **`+18.03 pp`** (Wild Boar), and **`+16.41 pp`** (Cow). And on tiny samples (`Przewalski n=67`), the `1D` sparse prior (`0.726`) slightly outperforms the `10D` local fit (`0.698`), demonstrating why starting from a sparse general prior before adapting locally avoids small-sample overfitting.
+
+### `MVP-T2`: Exact Spectral Sign Flips Inside the Same Biological Species (*Sus scrofa*)
+- **Duration (`log_dur`):** **`7/7` positive** (`Pig +1.563`, `WildBoar +0.913`, `Przewalski +0.888`, `Sheep +0.366`, `Horse +0.266`, `Cow +0.156`, `Goat +0.120`).
+- **Spectral Brightness (`log_centroid`) & Harshness (`flatness`):** **Domestic Pig** negative isolation grunts are **darker & more tonal** (`d = -0.724` centroid, `-0.875` hi/lo tilt, `-1.005` flatness), whereas **Wild Boar** negative agonistic calls are **brighter & harsher** (`d = +1.059` centroid, `+0.799` hi/lo tilt, `+0.491` flatness)—opposite acoustic signs inside the exact same species *Sus scrofa*!
+
+### `MVP-T3` & `MVP-T4`: Real Context Operators & The Cat-Purr vs Dog-Growl Diphthong
+- **Wild Boar (`n=262`):** Agonistic (`"No, get away"`, `0.859 s, 448 Hz, flatness 0.019`) is `2.0×` longer, `2.0×` brighter, and `3.2×` harsher than Food Anticipation (`0.424 s, 222 Hz, flatness 0.006`) and Affiliative (`0.562 s, 296 Hz, flatness 0.006`).
+- **Cat Solicitation Purr vs Dog Growl (`MVP-T4`, `Toggle-OFF = 0.0`):** Because a cat's solicitation purr (*McComb et al. 2009*) embeds a tonal `380 Hz` infant-cry harmonic *inside* a low `26 Hz` purr, a naive `1D` Morton low-frequency rule misclassifies the purring cat as a threatening dog growl (*Faragó et al. 2010*); a `2D` local-chart spectral-diphthong projection separates Cat Purr, Dog Growl, and Mammalian Infant Cry (*Lingle & Riede 2014*) cleanly (`3/3`).
+
+### `MVP-T5`: Three-Layer Sparse Evolutionary & Exosomatic Chart Matrix
+- **Layer 0 (`~3.5 Gya`, Archaea / Bacteria / Fungi):** **Zero brains or intentional words**—convergent 4-operator survival-physics chemical game theory (`Recruit/Aggregate`, `Mate/Fuse`, `Repel/Exclude`, `Stress/Alarm`) via mutually incompatible species-local molecules. **Honest `S=0` break:** parental-care `"Momma!"` is **absent** in unicellular microbes.
+- **Layer 1 (`~250+ Mya`, Vertebrates & Social Insects):** Adds `"Momma!"` care/distress solicitation + acoustic Motivation-Structural physics; arousal/duration generalizes across taxa while valence & spectral charts remain species-local.
+- **Layer 2 (Exosomatic / Extended-Phenotype & Culture):** Doing things with external objects to hit a receiver's perceptual fovea—**NOT uniquely human** (ant stigmergy, weaverbird tensile nests, Great Bowerbird forced-perspective pebble avenues, pufferfish `2 m` sand mandalas, chimp buttress drumming, whale clan codas). Humans simply accelerated the **local-chart rewrite speed** (exposed shoulder, cologne, popped collar, loud straight-pipe exhaust), flipping the same ancient costly-salience operator between `"come here"` and `"get away"` across neighboring subcultures.
+
+## Dedicated PhD & Prior-Art Lineage
+
+We credit both the foundational pre-2009 discoverers and the empirical researchers whose open data and fieldwork make this audit possible:
+- **Foundational Ancestors (Pre-2009):** **Charles Darwin** (1871, 1872); **Alexander Fleming** (1929); **John Tyler Bonner** (1947); **Nikolaas Tinbergen** (1952); **J. D. Levi** (1956); **Pierre-Paul Grassé** (1959, *stigmergy*); **Theo M. Konijn et al.** (1967); **Kenneth H. Nealson, Terry Platt & J. Woodland Hastings** (1970, *quorum sensing*); **Wolfgang Duntze, Vivian MacKay & Thomas R. Manney** (1970, *yeast $\alpha$-factor*); **Karl Esser & Rolf Blaich** (1973); **Amotz Zahavi** (1975, *handicap principle*); **Eugene S. Morton** (1977, *motivation-structural rules*); **Richard Dawkins** (1982, *extended phenotype*); **John J. Ohala** (1984, *frequency code*); **Nicholas E. & Elsie C. Collias** (1984, *weaverbird nests*); **Gerald Borgia** (1985, *bowerbirds*); **W. Claiborne Fuqua, Stephen C. Winans & E. Peter Greenberg** (1994); **Adam Clark Arcadi, Daniel Robert & Christophe Boesch** (1998); **Michael Hansell** (2000, 2005).
+- **Modern Empirical PhDs (2009–2025):** **Karen McComb et al.** (2009, *Current Biology*, cat solicitation purr); **Tamás Faragó, Péter Pongrácz & Ádám Miklósi** (2010, *PLOS ONE*, dog growls); **John A. Endler, Lorna C. Endler & Natalie R. Doerr** (2010, *Current Biology*, Great Bowerbird forced perspective); **Guishan Zhang et al.** (2012, *ISME J.*, archaeal carboxyl-AHLs); **Susan Lingle & Tobias Riede** (2012, 2014, *Am. Nat.*, cross-species mammalian infant cries); **Hiroshi Kawase, Yoji Okata & Kimiaki Ito** (2013, *Sci. Rep.*, pufferfish seabed mandalas); **Zdenka Babikova et al.** (2013, *Ecol. Lett.*, mycorrhizal warning signals); **Piera Filippi et al.** (2017, *Proc. R. Soc. B*, arousal across 9 vertebrate classes); **Souvik Bhattacharyya et al.** (2020, *Nat. Commun.*, bacterial necro-signaling); and **Élodie F. Mandel-Briefer, Romain Adrien Lefèvre, Ciara Cleo-Rose Sypherd, Monica Padilla de la Torre, Anne-Laure Maigrot, Alan G. McElligott & Edna Hillmann** (Zenodo `14636641`, `CC-BY-4.0`, `3,181` real ungulate vocalizations).
+
+## Honest `S=0` Caveats
+1. Recorded contexts in Zenodo `14636641` are not identical across species (e.g., farm separation/isolation in Cow/Pig/Sheep vs naturally occurring agonistic interactions in Wild Boar and Przewalski's Horse)—which is itself part of why Pig and Wild Boar invert spectral sign.
+2. Layer 0 archaeal/fungal signaling involves zero nervous systems or linguistic intent; it is strictly convergent survival-physics game theory with species-local chemical keys.
+3. `certifies_zero_unknowns = false`.
+
+## Reproduce Offline
+
+```bash
+python3 -B -W error scripts/verify_species_prior.py --strict-sums
+python3 -B scripts/verify_species_prior.py --recompute
+```
+
+*Linked to `Atlas3DSS/bio-diphthong-local-chart`, `Atlas3DSS/contact-seams-vs-1bit-universal`, `Atlas3DSS/dicke-folded-ipi-denoiser`, and `Atlas3DSS/unlv-masters-thesis`.*
