@@ -5,7 +5,29 @@
 
 ![Six-panel S=0 proof of sparse evolutionary priors vs species-local charts on 3,181 real mammal vocalizations](docs/sparse_species_prior_proof.png)
 
-## Thesis: Generality (Sparse Survival Prior) Is Not Universality (Monolithic Translator)
+## 1. Upfront Credit: Who Said It First
+
+**This repository does not claim to invent evolutionary signaling continuity, biosemiotics, or the critique of "Universal Animal Translators."** Every foundational piece belongs to prior researchers who came first:
+- **Evolutionary Signaling Across Kingdoms:** **John Maynard Smith & David Harper (*Animal Signals*, 2003)** unified game-theoretic signaling from bacterial quorum sensing to vertebrate vocalizations and bowerbird displays; **Biosemiotics** (**Thomas Sebeok**, **Jesper Hoffmeyer**, **Kalevi Kull**) qualitatively connected microbial chemical semiosis, animal umwelts, and human sign-making decades ago.
+- **Critique of the "Universal Animal Translator":** **Earth Species Project (ESP)** and **Project CETI** already reject the pop-science universal-translator myth in favor of species-specific phonology and clan-local dialects.
+- **Empirical Multi-Species Mammal Valence Dataset & Cross-Species ML:** **Romain Adrien Lefèvre, Ciara Cleo-Rose Sypherd, & Élodie Floriane Mandel-Briefer (*iScience*, 2025; Zenodo `10.5281/zenodo.14636641`, `CC-BY-4.0`)**—building on primary field recordings by **Padilla de la Torre, Maigrot, Filippi, McElligott, & Hillmann**—collected and published the `3,181`-call, `7`-species ungulate dataset audited here and already evaluated cross-species ML (XGBoost) on it.
+
+## 2. Working Hypotheses (What We Think Might Be True — Contestable Under `S=0`)
+
+Building strictly on the prior art above, we propose **three working, falsifiable hypotheses** (explicitly open to refutation, not settled dogma):
+1. **Sparse Prior + Local Charts > Dense Universal Models:** Rather than training one dense multi-species "universal" embedding, separating a tiny conserved evolutionary prior (e.g., call duration/arousal) from small, sign-flippable species-local charts may generalize better—especially for rare or small-sample species—because species-local spectral polarity literally flips even inside the same biological species (*Sus scrofa*).
+2. **Cross-Silo Geometric Bridge (`M ⊕ TM` & Orthogonal Subspaces):** The same local-chart vs universal-collapse failure mode may connect five rarely linked fields: ant pheromone error diphthongs (*Czaczkes* vs *Dorigo*), social-parasite foveal spoofing (*Barbero/Casacci*), blind `(f × τ_IPI × Δt_ICI)` marine hydrophone subspaces (*Møhl/Teloni/Dicke*), contact-language & sign-language seams (*Myers-Scotton/Brentari*), and exosomatic extended-phenotype displays (*Grassé/Dawkins/Endler/Kawase* + human subculture).
+3. **Practical Low-Distortion Tooling:** Formalizing local charts may yield directly usable, zero-clipping conservation and audio primitives (`Toggle-OFF = 0.0`) rather than remaining a qualitative philosophy essay.
+
+## 3. Call to Action for Zoologists, Bioacousticians, & Anthropologists: Preserve Local Context Like a Seed Bank
+
+Communication is not uniquely human—**Clifford Geertz** knew how tightly interwoven human and non-human local charts are (his canonical essay *"Deep Play"*, 1972/1973, read an entire Balinese social world through men and their fighting birds, and modern multispecies ethnography—**Kirksey & Helmreich 2010**; **Eduardo Kohn 2013**, *How Forests Think*—extended thick local description explicitly beyond humans).
+
+**Communication may not be a universal manifold, but it is a general planetary medium.** And by Shannon's Data Processing Inequality ($I(S; Z) \le I(S; Y) = 0$), once living transmission ends and a species' or community's local chart $S \subseteq \ker(\Pi)$ disappears without context-paired records, **no future AI—no matter how large—can ever interpolate it back from a dense universal model**.
+
+**Our call to action:** Zoologists, field bioacousticians, conservationists, anthropologists, and local/Indigenous stewards share a planetary responsibility to archive **context-paired local signaling charts**—whale clan codas, regional bird & bowerbird dialects, sympatric insect acoustic/chemical pairs, mammal context-tagged vocalizations, endangered spoken languages, and regional sign phonologies—with the same urgency and rigor we bring to **DNA cryo-banks and the Svalbard Global Seed Vault** (always under non-extractive care, informed consent, and community sovereignty where human populations are involved).
+
+## 4. Thesis: Generality (Sparse Survival Prior) Is Not Universality (Monolithic Translator)
 
 Social organisms across kingdoms converge on a compact set of functional survival signals—**Recruit/Aggregate (`"come here"`)**, **Mate/Fuse (`"nice shoes"`)**, **Repel/Exclude (`"no, get away"`)**, **Alarm/Boundary (`"stop that"`)**, and (after parental care evolves) **Care/Distress Solicitation (`"momma"`)**. That functional basis is **general**, **NOT universal**: every species (and human subculture) maps those shared operators onto **mutually incompatible local sensory, chemical, acoustic, or exosomatic charts**.
 
