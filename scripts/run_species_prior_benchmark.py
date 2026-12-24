@@ -26,12 +26,10 @@ import math
 import os
 import platform
 import time
-from collections import Counter
 from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "data" / "ungulate_3181_features.csv"
@@ -341,6 +339,8 @@ def run_benchmark() -> Dict[str, object]:
 
 
 def load_font(sz: int, bold: bool = False):
+    from PIL import ImageFont
+
     for p in (
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
@@ -351,6 +351,8 @@ def load_font(sz: int, bold: bool = False):
 
 
 def render_proof_png(res: Dict[str, object]) -> None:
+    from PIL import Image, ImageDraw
+
     W, H = 1640, 1280
     BG, CARD, BORDER, INK, MUTED, GRID = (248, 246, 240), (255, 255, 255), (210, 206, 198), (26, 30, 38), (92, 99, 110), (232, 230, 224)
     C_TEAL, C_RED, C_AMBER, C_BLUE, C_PURP, C_SLATE = (24, 142, 128), (196, 58, 48), (212, 134, 24), (33, 102, 172), (118, 72, 168), (125, 132, 142)

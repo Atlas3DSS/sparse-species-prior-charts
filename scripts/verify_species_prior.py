@@ -13,8 +13,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scripts.run_species_prior_benchmark import run_benchmark
-
 
 def verify_hygiene() -> None:
     for p in ROOT.rglob("*"):
@@ -75,7 +73,12 @@ def main() -> None:
     ap.add_argument("--recompute", action="store_true")
     args = ap.parse_args()
     verify_hygiene()
-    res = run_benchmark() if args.recompute else json.loads((ROOT / "results" / "sparse_species_prior_results.json").read_text(encoding="utf-8"))
+    if args.recompute:
+        from scripts.run_species_prior_benchmark import run_benchmark
+
+        res = run_benchmark()
+    else:
+        res = json.loads((ROOT / "results" / "sparse_species_prior_results.json").read_text(encoding="utf-8"))
     verify_invariants(res)
     n_sums = verify_strict_sums() if args.strict_sums else 0
     print(f"VERIFY_SPECIES_PRIOR_OK | calls=3181 | species=7 | local_vs_uni=7/7 | dur_sign=7/7 | audio=8/8 | toggle_off=0.0 | strict_sums={n_sums}")

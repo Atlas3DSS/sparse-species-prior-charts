@@ -1,0 +1,165 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "repo": "sparse-species-prior-charts",
+  "certifies_zero_unknowns": false,
+  "toggle_off_delta": 0.0,
+  "status": "PUSHED_DOWN",
+  "baseline_commit_t1": "9506fe6",
+  "substrate_tier_counts": {
+    "T0_VL_EXACT": 2,
+    "T1_NGRAM_LUT": 0,
+    "T2_LOW_LEVEL_KERNEL": 11,
+    "T3_MINIMAL_NEURAL_RESIDUAL": 0
+  },
+  "modules": [
+    {
+      "path": "scripts/verify_species_prior.py",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbols": [
+        {
+          "name": "verify_hygiene",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib regex + filesystem scan",
+          "notes": "Zero external dependencies."
+        },
+        {
+          "name": "verify_strict_sums",
+          "kind": "function",
+          "tier": "T0_VL_EXACT",
+          "substrate": "Exact SHA-256 cryptographic ledger verification",
+          "notes": "Verifies SHA256SUMS.txt."
+        },
+        {
+          "name": "verify_invariants",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib JSON + wave header assertions",
+          "notes": "Verifies MVP-T1..T5 + 8 WAV files + Toggle-OFF=0.0."
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib CLI with lazy import of run_benchmark under --recompute only",
+          "notes": "Eliminated eager NumPy + PIL load on default verification path (-50.83% RSS, 3.33x faster)."
+        }
+      ],
+      "kill_predicate": "Any invariant or --strict-sums or --recompute failure kills pushdown."
+    },
+    {
+      "path": "scripts/run_species_prior_benchmark.py",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbols": [
+        {
+          "name": "FEATS",
+          "kind": "static_table",
+          "tier": "T0_VL_EXACT",
+          "substrate": "10-feature static column ledger",
+          "notes": "Pinned feature schema over data/ungulate_3181_features.csv."
+        },
+        {
+          "name": "auroc",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Vectorized NumPy C-kernel rank-sum AUROC",
+          "notes": "Zero neural layers."
+        },
+        {
+          "name": "fit_balanced_ridge_logreg",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Vectorized NumPy 11-parameter (248-byte FP64) L2 logistic regression",
+          "notes": "Convex linear kernel; zero hidden neural layers."
+        },
+        {
+          "name": "run_purr_growl_cry_diphthong_test",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Vectorized NumPy rFFT + 2D spectral threshold rule (Toggle-OFF=0.0 exact)",
+          "notes": "No PIL imported when invoked standalone."
+        },
+        {
+          "name": "run_benchmark",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "End-to-end MVP-T1..T5 benchmark (0.50s CPU wall time, 0 neural layers)",
+          "notes": "Removed unused collections.Counter import."
+        },
+        {
+          "name": "load_font",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Lazy-imported Pillow ImageFont loader (render path only)",
+          "notes": "Deferred out of module import."
+        },
+        {
+          "name": "render_proof_png",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Lazy-imported Pillow 6-panel PNG rasterizer",
+          "notes": "Isolated strictly to PNG emission."
+        },
+        {
+          "name": "tw",
+          "kind": "nested_function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pillow text bounding-box width helper",
+          "notes": "Inside render_proof_png."
+        },
+        {
+          "name": "cen",
+          "kind": "nested_function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pillow centered text draw helper",
+          "notes": "Inside render_proof_png."
+        }
+      ],
+      "kill_predicate": "Any numeric drift in MVP-T1..T5 or Toggle-OFF!=0.0 kills pushdown."
+    }
+  ],
+  "executed_pushdowns": [
+    {
+      "id": "PD-SS-01",
+      "path": "scripts/verify_species_prior.py",
+      "from_substrate": "Eager top-level import of run_species_prior_benchmark (loading NumPy + PIL on every verification)",
+      "to_substrate": "T2 pure Python stdlib verifier; lazy import of run_benchmark only when --recompute is passed",
+      "measured_savings": {
+        "t1_verify_rss_kb": 39168,
+        "t2_verify_rss_kb": 19260,
+        "rss_reduction_kb": 19908,
+        "rss_reduction_pct": 50.83,
+        "t1_verify_wall_s": 0.1,
+        "t2_verify_wall_s": 0.03,
+        "speedup_factor": 3.33
+      },
+      "parity_proof": {
+        "verify_invariants_pass": true,
+        "toggle_off_diff": 0.0,
+        "strict_sums_pass": true
+      },
+      "kill_predicate": "Revert if verify_species_prior.py fails with or without --strict-sums / --recompute."
+    },
+    {
+      "id": "PD-SS-02",
+      "path": "scripts/run_species_prior_benchmark.py",
+      "from_substrate": "Eager top-level Pillow import + unused collections.Counter import",
+      "to_substrate": "Lazy Pillow import inside load_font/render_proof_png only",
+      "measured_savings": {
+        "t1_t4_rss_kb": 54436,
+        "t2_t4_rss_kb": 49112,
+        "rss_reduction_kb": 5324,
+        "rss_reduction_pct": 9.78
+      },
+      "parity_proof": {
+        "mvp_t4_exact_match": true,
+        "pil_absent_for_t4": true
+      },
+      "kill_predicate": "Revert if MVP-T4 output diverges or render_proof_png fails."
+    }
+  ]
+}
