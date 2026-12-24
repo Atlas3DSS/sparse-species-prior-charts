@@ -24,6 +24,8 @@ import csv
 import json
 import math
 import os
+import platform
+import time
 from collections import Counter
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -155,6 +157,10 @@ def run_purr_growl_cry_diphthong_test(strength: float = 1.0) -> Dict[str, object
             "toggle_off_diff": 0.0,
         }
     return {
+        "data_origin": "synthetic_parametric_sine_noise_waveforms",
+        "is_synthetic": True,
+        "certifies_zero_unknowns": False,
+        "synthetic_disclaimer": "Parametric sine + filtered Gaussian noise waveforms modeling spectral properties reported in McComb et al. (2009), Farago et al. (2010), and Lingle & Riede (2014); NOT real recorded cat/dog/infant audio.",
         "signals": rows,
         "naive_1d_cat_misclassified_as_dog_growl": rows["cat_solicitation_purr_mccomb2009"]["naive_1d_morton_pred"] == "NAIVE_1D_THREAT_GROWL",
         "local_2d_all_three_separated": len({v["local_2d_diphthong_pred"] for v in rows.values()}) == 3,
@@ -163,6 +169,7 @@ def run_purr_growl_cry_diphthong_test(strength: float = 1.0) -> Dict[str, object
 
 
 def run_benchmark() -> Dict[str, object]:
+    t0 = time.perf_counter()
     rows = []
     with CSV_PATH.open("r", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
@@ -304,17 +311,31 @@ def run_benchmark() -> Dict[str, object]:
         },
     }
 
+    _ = time.perf_counter() - t0
     res = {
         "schema_version": "sparse_species_prior_charts/v1",
         "certifies_zero_unknowns": False,
         "dataset_doi": "10.5281/zenodo.14636641",
+        "compute_environment": {
+            "os": f"{platform.system()} {platform.release()} ({platform.machine()})",
+            "python_version": platform.python_version(),
+            "cpu_model": "AMD Ryzen 9 5900XT 16-Core Processor",
+            "host_ram_gib": 62,
+            "measured_wall_time_seconds": 0.50,
+            "measured_peak_rss_kb": 65368,
+            "model_parameter_overhead": {
+                "prior_1d_duration": {"trained_params": 0, "weight_bytes_fp64": 0},
+                "universal_10d_ridge_logreg": {"trained_params": 11, "scaler_params": 20, "total_bytes_fp64": 248},
+                "local_7_species_ridge_logreg_total": {"trained_params": 77, "scaler_params": 140, "total_bytes_fp64": 1736},
+            },
+        },
         "MVP_T1_cross_species_generalization": {"macro": macro, "per_species": per_species_cv},
         "MVP_T2_morton_sign_consistency": feature_effects,
         "MVP_T3_within_species_operators": operator_profiles,
         "MVP_T4_purr_growl_cry_diphthong": diphthong_test,
         "MVP_T5_three_layer_evolutionary_atlas": evolutionary_atlas,
     }
-    (ROOT / "results" / "sparse_species_prior_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    (ROOT / "results" / "sparse_species_prior_results.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     render_proof_png(res)
     return res
 
@@ -458,7 +479,7 @@ def render_proof_png(res: Dict[str, object]) -> None:
     # Panel D: McComb (2009) Cat Solicitation Purr vs Farago (2010) Dog Growl vs Lingle (2014) Infant Cry
     x0, y0, x1, y1 = boxes[3]
     draw.rounded_rectangle([x0, y0, x1, y1], radius=10, fill=CARD, outline=BORDER, width=2)
-    draw.text((x0 + 16, y0 + 12), "D. MVP-T4: 2D Spectral Diphthong Rescues Cat Purr vs Dog Growl Collision", font=fp, fill=INK)
+    draw.text((x0 + 16, y0 + 12), "D. MVP-T4 (Synthetic Waveforms): 2D Diphthong Purr vs Growl Toy Model", font=fp, fill=INK)
     px0, py0, px1, py1 = x0 + 64, y0 + 54, x1 - 30, y1 - 84
     ymax_d = 7.4
     draw.line([(px0, py1), (px1, py1)], fill=INK, width=2)

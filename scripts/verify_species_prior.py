@@ -53,7 +53,11 @@ def verify_invariants(res: dict) -> None:
     assert t2["log_dur"]["pos_species"] == 7
     assert t2["log_centroid"]["by_species"]["Pig"] < -0.50 and t2["log_centroid"]["by_species"]["WildBoar"] > 0.50
 
+    assert "compute_environment" in res
     t4 = res["MVP_T4_purr_growl_cry_diphthong"]
+    assert t4["is_synthetic"] is True
+    assert t4["data_origin"] == "synthetic_parametric_sine_noise_waveforms"
+    assert t4["certifies_zero_unknowns"] is False
     assert t4["naive_1d_cat_misclassified_as_dog_growl"] is True
     assert t4["local_2d_all_three_separated"] is True
     assert t4["toggle_off_matches_naive_1d_exact"] is True and t4["toggle_off_diff"] == 0.0

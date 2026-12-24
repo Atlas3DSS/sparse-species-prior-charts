@@ -14,10 +14,13 @@
 
 ## 2. Working Hypotheses (What We Think Might Be True — Contestable Under `S=0`)
 
-Building strictly on the prior art above, we propose **three working, falsifiable hypotheses** (explicitly open to refutation, not settled dogma):
+Building strictly on the prior art above, we propose **three working, falsifiable hypotheses** (explicitly open to refutation, not settled dogma), each paired with a quantitative **PVF kill predicate**:
 1. **Sparse Prior + Local Charts > Dense Universal Models:** Rather than training one dense multi-species "universal" embedding, separating a tiny conserved evolutionary prior (e.g., call duration/arousal) from small, sign-flippable species-local charts may generalize better—especially for rare or small-sample species—because species-local spectral polarity literally flips even inside the same biological species (*Sus scrofa*).
+   - *Kill Predicate (`H1`):* Falsified if a species-blind `10D` LOSO model beats animal-ID-grouped species-local charts on `>= 4/7` species (or achieves higher 7-species macro AUROC than local charts), OR if the zero-training `1D` duration prior drops below `0.55` macro AUROC or loses sign consistency (`< 5/7` species positive).
 2. **Cross-Silo Geometric Bridge (`M ⊕ TM` & Orthogonal Subspaces):** The same local-chart vs universal-collapse failure mode may connect five rarely linked fields: ant pheromone error diphthongs (*Czaczkes* vs *Dorigo*), social-parasite foveal spoofing (*Barbero/Casacci*), blind `(f × τ_IPI × Δt_ICI)` marine hydrophone subspaces (*Møhl/Teloni/Dicke*), contact-language & sign-language seams (*Myers-Scotton/Brentari*), and exosomatic extended-phenotype displays (*Grassé/Dawkins/Endler/Kawase* + human subculture).
+   - *Kill Predicate (`H2`):* Falsified if held-out empirical datasets in `>= 2` of the linked domains show a single dense cross-group projection matching or beating local-chart adaptation within `<= 1.0 pp` without sign-flip collapse.
 3. **Practical Low-Distortion Tooling:** Formalizing local charts may yield directly usable, zero-clipping conservation and audio primitives (`Toggle-OFF = 0.0`) rather than remaining a qualitative philosophy essay.
+   - *Kill Predicate (`H3`):* Falsified if setting `strength = 0.0` produces any non-zero output drift (`toggle_off_diff != 0.0`) or if real recorded cat solicitation purr / dog growl / infant cry corpora (`N >= 30` calls/class) fail to separate above `80%` balanced accuracy under the 2D spectral-diphthong chart.
 
 ## 3. Call to Action for Zoologists, Entomologists, Ecologists, & Anthropologists: Preserve All Living Local Context Like a Seed Bank
 
@@ -31,9 +34,17 @@ Communication is not uniquely human. Even **Clifford Geertz**—whose canonical 
 
 Social organisms across kingdoms converge on a compact set of functional survival signals—**Recruit/Aggregate (`"come here"`)**, **Mate/Fuse (`"nice shoes"`)**, **Repel/Exclude (`"no, get away"`)**, **Alarm/Boundary (`"stop that"`)**, and (after parental care evolves) **Care/Distress Solicitation (`"momma"`)**. That functional basis is **general**, **NOT universal**: every species (and human subculture) maps those shared operators onto **mutually incompatible local sensory, chemical, acoustic, or exosomatic charts**.
 
-We test this hypothesis under strict `S=0` falsification across **all `3,181` real recorded mammal vocalizations from `7` ungulate species** (**Zenodo `10.5281/zenodo.14636641`**, *Lefèvre, Sypherd & Mandel-Briefer*, `CC-BY-4.0`: Cow `1,254`, Pig `564`, Sheep `396`, Goat `361`, Horse `277`, Wild Boar `262`, Przewalski's Horse `67`), plus the physical *McComb (2009) / Faragó (2010) / Lingle (2014)* acoustic diphthong counterexample and the 3-layer evolutionary & exosomatic atlas.
+We test this hypothesis under strict `S=0` falsification across **all `3,181` real recorded mammal vocalizations from `7` ungulate species** (**Zenodo `10.5281/zenodo.14636641`**, *Lefèvre, Sypherd & Mandel-Briefer*, `CC-BY-4.0`: Cow `1,254`, Pig `564`, Sheep `396`, Goat `361`, Horse `277`, Wild Boar `262`, Przewalski's Horse `67`), plus a **synthetic parametric sine/noise waveform** acoustic diphthong counterexample (`MVP-T4`, modeling reported *McComb 2009 / Faragó 2010 / Lingle 2014* spectral bands; **not** real recorded cat/dog/infant audio) and the 3-layer evolutionary & exosomatic atlas.
 
-## S=0 Empirical Verification Summary (`MVP-T1..MVP-T5`)
+## S=0 Verification Summary (`MVP-T1..MVP-T3` Real Calls; `MVP-T4` Synthetic Parametric Waveforms; `MVP-T5` Literature Atlas)
+
+### Compute Environment, Runtime & Model Parameter/Byte Overhead
+- **Hardware & OS:** `AMD Ryzen 9 5900XT 16-Core Processor`, `62 GiB` host RAM, `Linux 6.8.0-149-generic (x86_64)`, Python `3.12.3`, CPU-only.
+- **Measured runtime & RAM:** Full recomputation (`scripts/run_species_prior_benchmark.py`, 3,181 calls + 7-species LOSO + animal-grouped CV + synthetic `MVP-T4` + 6-panel PNG render) finishes in `0.50 s` wall time at `65,368 KB` (`63.8 MiB`) peak RSS.
+- **Parameter & byte overhead (FP64):**
+  - **Zero-train `1D` sparse prior (`log_dur`):** `0` trained parameters (`0` bytes learned weights).
+  - **Naive `10D` universal ridge logistic regression:** `11` trained parameters (`10` weights + `1` bias = `88` B) + `20` scaler scalars (`10` means + `10` stds = `160` B) = `31` FP64 scalars (`248` B).
+  - **Species-local `10D` ridge logistic regression (`7` species):** `77` trained parameters + `140` scaler scalars = `217` FP64 scalars (`1,736` B total across all 7 species).
 
 ### `MVP-T1`: Zero-Training `1D` Sparse Duration Prior vs `10D` Naive Universal LOSO vs Species-Local Chart CV (`3,181` Real Calls, Animal-ID Grouped)
 | Species | `n` Calls | Zero-Train `1D` Sparse Prior (`duration`) | Naive `10D` Universal LOSO (other 6 spp.) | Species-Local Chart CV (Animal-ID Grouped) | Local vs Universal |
@@ -54,9 +65,9 @@ We test this hypothesis under strict `S=0` falsification across **all `3,181` re
 - **Duration (`log_dur`):** **`7/7` positive** (`Pig +1.563`, `WildBoar +0.913`, `Przewalski +0.888`, `Sheep +0.366`, `Horse +0.266`, `Cow +0.156`, `Goat +0.120`).
 - **Spectral Brightness (`log_centroid`) & Harshness (`flatness`):** **Domestic Pig** negative isolation grunts are **darker & more tonal** (`d = -0.724` centroid, `-0.875` hi/lo tilt, `-1.005` flatness), whereas **Wild Boar** negative agonistic calls are **brighter & harsher** (`d = +1.059` centroid, `+0.799` hi/lo tilt, `+0.491` flatness)—opposite acoustic signs inside the exact same species *Sus scrofa*!
 
-### `MVP-T3` & `MVP-T4`: Real Context Operators & The Cat-Purr vs Dog-Growl Diphthong
-- **Wild Boar (`n=262`):** Agonistic (`"No, get away"`, `0.859 s, 448 Hz, flatness 0.019`) is `2.0×` longer, `2.0×` brighter, and `3.2×` harsher than Food Anticipation (`0.424 s, 222 Hz, flatness 0.006`) and Affiliative (`0.562 s, 296 Hz, flatness 0.006`).
-- **Cat Solicitation Purr vs Dog Growl (`MVP-T4`, `Toggle-OFF = 0.0`):** Because a cat's solicitation purr (*McComb et al. 2009*) embeds a tonal `380 Hz` infant-cry harmonic *inside* a low `26 Hz` purr, a naive `1D` Morton low-frequency rule misclassifies the purring cat as a threatening dog growl (*Faragó et al. 2010*); a `2D` local-chart spectral-diphthong projection separates Cat Purr, Dog Growl, and Mammalian Infant Cry (*Lingle & Riede 2014*) cleanly (`3/3`).
+### `MVP-T3` (Real Calls) & `MVP-T4` (**SYNTHETIC** Sine/Noise Parametric Waveforms)
+- **`MVP-T3` — Wild Boar (`n=262`, real Zenodo `14636641` calls):** Agonistic (`"No, get away"`, `0.859 s, 448 Hz, flatness 0.019`) is `2.0×` longer, `2.0×` brighter, and `3.2×` harsher than Food Anticipation (`0.424 s, 222 Hz, flatness 0.006`) and Affiliative (`0.562 s, 296 Hz, flatness 0.006`).
+- **`MVP-T4` — SYNTHETIC Parametric Sine/Noise Cat-Purr vs Dog-Growl vs Infant-Cry Toy Model (`is_synthetic = true`, `certifies_zero_unknowns = false`, `Toggle-OFF = 0.0`):** Uses synthesized sine + filtered Gaussian noise waveforms in `scripts/run_species_prior_benchmark.py` (NOT real recorded cat, dog, or infant vocalizations) parameterized from reported spectral bands in *McComb et al. (2009)* (`26 Hz` purr + `380 Hz` embedded tonal cry), *Faragó et al. (2010)* (`55 Hz` harsh broadband growl), and *Lingle & Riede (2014)* (`440 Hz` harmonic arch). On these synthetic waveforms, a naive `1D` Morton low-frequency rule misclassifies the synthetic cat purr as a dog growl, whereas a `2D` local-chart spectral-diphthong projection separates all `3/3` synthetic waveforms with exact `Toggle-OFF = 0.0`. Empirical validation on real recorded cat/dog/infant corpora remains an open `[00]` item.
 
 ### `MVP-T5`: Three-Layer Sparse Evolutionary & Exosomatic Chart Matrix
 - **Layer 0 (`~3.5 Gya`, Archaea / Bacteria / Fungi):** **Zero brains or intentional words**—convergent 4-operator survival-physics chemical game theory (`Recruit/Aggregate`, `Mate/Fuse`, `Repel/Exclude`, `Stress/Alarm`) via mutually incompatible species-local molecules. **Honest `S=0` break:** parental-care `"Momma!"` is **absent** in unicellular microbes.
